@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tugas 3 - SITTA Bahan Ajar (Vue 2) - localStorage</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Vue 2 -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+</head>
+<body>
+  <div id="app" class="container" v-cloak>
+    <header>
+      <h1>SITTA - Pemesanan Bahan Ajar (Tugas 3)</h1>
+      <nav class="tabs">
+        <button @click="tab='stok'" :class="{active: tab==='stok'}">Stok</button>
+        <button @click="tab='tracking'" :class="{active: tab==='tracking'}">Tracking DO</button>
+        <button @click="tab='order'" :class="{active: tab==='order'}">Tambah DO</button>
+      </nav>
+    </header>
+
+    <main>
+      <component v-if="tab==='stok'"
+                 is="ba-stock-table"
+                 :stok.sync="stok"
+                 :upbjj-list="upbjjList"
+                 :kategori-list="kategoriList"
+                 @save-stok="handleSaveStok"
+                 @delete-stok="handleSaveStok">
+      </component>
+
+      <component v-if="tab==='tracking'"
+                 is="do-tracking"
+                 :tracking.sync="tracking"
+                 :paket-list="paket"
+                 :upbjj-list="upbjjList"
+                 @save-tracking="handleSaveTracking">
+      </component>
+
+      <component v-if="tab==='order'"
+                 is="order-form"
+                 :paket-list="paket"
+                 :pengiriman-list="pengirimanList"
+                 :upbjj-list="upbjjList"
+                 @create-do="handleCreateDO">
+      </component>
+    </main>
+
+    <footer class="footer">
+      <small>Data bersumber dari <code>data/dataBahanAjar.json</code>  dan disimpan ke <strong>localStorage</strong> agar perubahan tersimpan.</small>
+    </footer>
+  </div>
+
+  <!-- scripts: services first, then components, then app -->
+  <script src="js/services/api.js"></script>
+
+  <!-- components (kirim per-file nanti) -->
+  <script src="js/components/status-badge.js"></script>
+  <script src="js/components/app-modal.js"></script>
+  <script src="js/components/stock-table.js"></script>
+  <script src="js/components/do-tracking.js"></script>
+  <script src="js/components/order-form.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
